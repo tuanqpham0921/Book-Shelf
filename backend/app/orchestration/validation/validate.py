@@ -24,8 +24,7 @@ HARMFUL_REPLY = (
     "sophisticated review is in place."
 )
 INCOHERENT_REPLY = (
-    "Sorry, I can't understand what you're asking for.\n"
-    "Could you be more specific?"
+    "Sorry, I can't understand what you're asking for.\n" "Could you be more specific?"
 )
 
 
@@ -68,7 +67,7 @@ def build_validation_request(content: str) -> OpenAIParserRequest:
     return OpenAIParserRequest(
         prompt=load_prompt(prompt_path=VALIDATE_PROMPT_PATH),
         prompt_path=VALIDATE_PROMPT_PATH,
-        model="gpt-6-luna",
+        model="gpt-6.1-terra",
         reasoning_effort="none",
         messages=[UserMessage(content=content)],
         tool_models=[UserMsgValidation],

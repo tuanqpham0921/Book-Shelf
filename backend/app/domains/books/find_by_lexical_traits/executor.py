@@ -79,8 +79,8 @@ def build_arg_parser_request(instruction: str) -> OpenAIParserRequest:
     return OpenAIParserRequest(
         prompt=load_prompt(prompt_path=ARGS_PARSER_PROMPT_PATH),
         prompt_path=ARGS_PARSER_PROMPT_PATH,
-        model="gpt-5-nano",
-        reasoning_effort="low",
+        model="gpt-6-luna",
+        reasoning_effort="none",
         messages=[AssistantMessage(content=instruction)],
         tool_models=[FindByLexicalTraitsArgs],
         max_completion_tokens=MAX_COMPLETION_TOKENS,

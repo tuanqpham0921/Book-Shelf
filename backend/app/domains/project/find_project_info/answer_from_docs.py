@@ -50,12 +50,13 @@ def format_sources(sources: list[FileSource]) -> str:
     """The chunks in the shape the answer prompt reads: `SOURCE: <doc>
     (score: ...)` and the chunk text, `---` between."""
     return "\n\n---\n\n".join(
-        f"SOURCE: {s.file_name} (score: {s.score:.3f})\n{s.content}"
-        for s in sources
+        f"SOURCE: {s.file_name} (score: {s.score:.3f})\n{s.content}" for s in sources
     )
 
 
-def build_answer_request(question: str, sources: list[FileSource]) -> OpenAIParserRequest:
+def build_answer_request(
+    question: str, sources: list[FileSource]
+) -> OpenAIParserRequest:
     """Ask the LLM to fill `ProjectDocsAnswer` from the chunks alone."""
     if not question:
         raise ValueError("No question to answer")
@@ -66,7 +67,7 @@ def build_answer_request(question: str, sources: list[FileSource]) -> OpenAIPars
         # NOTE: measured on six questions x3 — gpt-5-mini was 14/18 at medium
         # and 18/18 at high but 12-25s a call; gpt-6-luna was 18/18 at 2-3s
         # and a ninth of the cost (it takes function tools only at "none").
-        model="gpt-6-luna",
+        model="gpt-6.1-terra",
         reasoning_effort="none",
         # the question is the planner's (or router's) work and the chunks are
         # retrieved, so neither is something the user typed

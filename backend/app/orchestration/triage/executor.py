@@ -109,7 +109,9 @@ class TriageWorkflow(AppWorkflow[TriageOutput]):
                 lookup.result.goal_instruction = PROJECT_INFO_INSTRUCTION
                 self.result.project_info = lookup.result
             else:
-                self.add_details("project docs had no answer; passing the message to the planner")
+                self.add_details(
+                    "project docs had no answer; passing the message to the planner"
+                )
                 facts = None
                 picks = [PlanJane(message="")]
 
@@ -188,8 +190,8 @@ def build_route_request(query: str) -> OpenAIParserRequest:
     return OpenAIParserRequest(
         prompt=load_prompt(prompt_path=ROUTE_PROMPT_PATH),
         prompt_path=ROUTE_PROMPT_PATH,
-        model="gpt-5-mini",
-        reasoning_effort="low",
+        model="gpt-6.1-terra",
+        reasoning_effort="none",
         messages=[UserMessage(content=query)],
         tool_models=[PlanJane, SecurityReview, ClarifyingQuestion, ProjectInfoArgs],
         max_completion_tokens=MAX_COMPLETION_TOKENS,

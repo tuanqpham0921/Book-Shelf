@@ -61,8 +61,8 @@ def build_arg_parser_request(instruction: str) -> OpenAIParserRequest:
     return OpenAIParserRequest(
         prompt=load_prompt(prompt_path=FILL_SCHEMA_ARGS_PROMPT_PATH),
         prompt_path=FILL_SCHEMA_ARGS_PROMPT_PATH,
-        model="gpt-5-nano",
-        reasoning_effort="minimal",
+        model="gpt-6-luna",
+        reasoning_effort="none",
         # the planner wrote the instruction, so it goes in as an assistant turn
         # NOTE: single-turn only — earlier messages belong here once
         # conversations carry them.

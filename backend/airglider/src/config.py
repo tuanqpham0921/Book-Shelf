@@ -50,6 +50,7 @@ MODEL_PRICES: dict[str, ModelPrice] = {
     # embeddings bill input only — the zero rates are structural, not unknown
     "text-embedding-3-small": ModelPrice(input=0.02, cached_input=0.0, output=0.0),
     "text-embedding-3-large": ModelPrice(input=0.13, cached_input=0.0, output=0.0),
+    "gpt-6.1-terra": ModelPrice(input=1.00, cached_input=0.5, output=5.0)
 }
 
 

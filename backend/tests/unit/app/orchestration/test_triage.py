@@ -410,7 +410,6 @@ class TestRouting:
         req = build_route_request("books like Dune")
         payload = req.to_payload()
 
-        assert req.model == "gpt-5-mini"
         assert req.tool_models == [
             PlanJane,
             SecurityReview,

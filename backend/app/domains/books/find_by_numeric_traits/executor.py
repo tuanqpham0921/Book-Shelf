@@ -80,11 +80,11 @@ def build_arg_parser_request(instruction: str) -> OpenAIParserRequest:
     return OpenAIParserRequest(
         prompt=load_prompt(prompt_path=ARGS_PARSER_PROMPT_PATH),
         prompt_path=ARGS_PARSER_PROMPT_PATH,
-        model="gpt-5-nano",
+        model="gpt-6-luna",
         # NOTE: `low`, not `minimal`, by measurement — minimal can't map a word
         # onto a number (2/8 on the calibration set vs 8/8) and sometimes puts a
         # bound on the wrong field. gpt-5-mini was no better than nano.
-        reasoning_effort="low",
+        reasoning_effort="none",
         # the planner wrote the instruction, so it goes in as an assistant turn
         # NOTE: single-turn only — earlier messages belong here once
         # conversations carry them.

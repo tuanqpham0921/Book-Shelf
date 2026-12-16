@@ -52,8 +52,8 @@ def build_route_request(query: str) -> OpenAIParserRequest:
     return OpenAIParserRequest(
         prompt=load_prompt(prompt_path=ROUTE_PROMPT_PATH),
         prompt_path=ROUTE_PROMPT_PATH,
-        model="gpt-5-mini",
-        reasoning_effort="low",
+        model="gpt-6.1-terra",
+        reasoning_effort="none",
         messages=[UserMessage(content=query)],
         tool_models=[PlanJane, SecurityReview, ClarifyingQuestion, ProjectInfoArgs],
     )
